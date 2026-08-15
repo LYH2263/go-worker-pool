@@ -19,12 +19,12 @@ func New(size int) *Pool { return &Pool{size: size} }
 
 func (p *Pool) Submit(j *job.Job) error {
 	p.mu.Lock()
+	defer p.mu.Unlock()
 	if j == nil {
-		return fmt.Errorf("nil job") // BUG: 未 Unlock
+		return fmt.Errorf("nil job")
 	}
 	p.Q.Push(j)
 	p.done++
-	p.mu.Unlock()
 	return nil
 }
 
